@@ -460,6 +460,13 @@ footer{background:var(--ink);color:#94A0BE;padding:4rem 0 7.5rem}
   <a data-go="contact">Contact</a>
 </div>
 
+<form name="reservation" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden aria-hidden="true">
+  <input type="hidden" name="subject" value="Reservation request from allwheelsrental.com">
+  <input name="bot-field"><input name="name"><input name="phone"><input type="email" name="email">
+  <input name="vehicle"><input name="price_shown"><input name="service"><input name="pickup"><input name="pickup_location"><input name="return">
+  <textarea name="notes"></textarea>
+</form>
+
 <main>
 <!-- ================================================= HOME -->
 <div class="view active" id="view-home">
@@ -1318,10 +1325,32 @@ if(fv){
 
 /* ================= BOOKING FLOW ================= */
 const bk={service:null,vehicle:null,pickup:'',pickupLoc:'Lancaster Hotel, Accra',ret:'',name:'',phone:'',email:''};
-let bkStep=0,bkSent=false;
+let bkStep=0,bkSent=false,bkBusy=false;
 function startBk(k){if(bkSent){bkSent=false;bkStep=0}bk.vehicle=k;go('booking');renderBk()}
-/* the visitor sends the request on WhatsApp; afterwards the page says how to finish */
-function openedWA(){setTimeout(()=>{bkSent=true;if(bkStep===4)renderBk()},600)}
+/* sends the request to the team's inbox (Netlify Forms). true = delivered to the site */
+async function sendRequest(){
+  const car=CARS[bk.vehicle],data={'form-name':'reservation','bot-field':'',
+    subject:`Reservation request: ${car?car.name:'any car'}, ${bk.name}`,
+    name:bk.name,phone:bk.phone,email:bk.email,
+    vehicle:car?car.name:'No preference (recommend one)',price_shown:car?perDay(bk.vehicle):'',
+    service:bk.service||'Not chosen',pickup:bk.pickup||'Flexible',pickup_location:bk.pickupLoc,return:bk.ret||'Flexible',notes:bk.notes||''};
+  try{
+    const res=await fetch('/',{method:'POST',keepalive:true,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(data).toString()});
+    return res.ok;
+  }catch(_){return false}
+}
+async function submitBk(){
+  if(bkBusy||bkSent)return;
+  bkBusy=true;
+  const btn=document.getElementById('bkSend'),err=document.getElementById('bkErr');
+  if(btn){btn.disabled=true;btn.textContent='Sending…'}if(err)err.textContent='';
+  const ok=await sendRequest();
+  bkBusy=false;
+  if(ok){bkSent=true;if(bkStep===4)renderBk();return}
+  const b=document.getElementById('bkSend'),e=document.getElementById('bkErr');
+  if(b){b.disabled=false;b.textContent='Send by Email Only'}
+  if(e)e.textContent="Your request didn't reach our inbox. Please send it on WhatsApp or call us.";
+}
 const SVC=[
   {k:'Chauffeuring',d:'A professional driver for your day',ic:'<path d="M4 10c0-2 3.6-4 8-4s8 2 8 4M3.5 10h17c.6 0 1 .5.9 1.1l-.3 1.4a1 1 0 0 1-1 .8H4a1 1 0 0 1-1-.8l-.3-1.4c-.2-.6.2-1.1.8-1.1Z"/><path d="M8 13.3c1 .9 2.4 1.4 4 1.4s3-.5 4-1.4"/>'},
   {k:'Airport Pickup / Dropoff',d:'Flight-timed transfers',ic:'<path d="M2 16.5 21.5 11c1-.3 1.6-1.3 1.3-2.2-.3-1-1.3-1.5-2.3-1.2l-4.8 1.4L8 5 5.7 5.7l4.6 5-4.9 1.4-2.6-1.6-1.8.5 2.2 3.9.8 1.6Z"/><path d="M4 20h17"/>'},
@@ -1381,17 +1410,18 @@ function renderBk(){
       <div class="sumline"><span>Phone</span><b>${bk.phone||'—'}</b></div>
       <p style="margin-top:1.2rem;font-size:.88rem;color:#75819D">${CARS[bk.vehicle]&&bk.service&&bk.service!=="Self-Drive Rental"?"The price shown is for renting the car. The team will confirm the price for your trip. ":""}This is a request. <b>Nothing is booked until our team replies to confirm.</b></p>
       <div class="bk-final">
-        <a class="btn btn-wa" id="bkWA" target="_blank" rel="noopener" href="${waLink(msg)}">Send Request on WhatsApp</a>
-        <a class="btn btn-navy" href="tel:+233596190530">Call Us</a>
-        <a class="btn btn-ghost" href="mailto:${MAIL}?subject=${encodeURIComponent('Booking request — All Wheels GH')}&body=${encodeURIComponent(msg)}">Email Request</a>
+        <a class="btn btn-wa" id="bkWA" target="_blank" rel="noopener" href="${waLink(msg)}">Send Request + WhatsApp</a>
+        <button class="btn btn-gold" id="bkSend" type="button">Send by Email Only</button>
+        <a class="btn btn-ghost" href="tel:+233596190530">Call Us</a>
       </div>
-      <p class="bk-note">WhatsApp opens with your details filled in. Tap send there so our team gets your request.</p></div>`;
+      <p class="bk-note">WhatsApp opens with your details filled in. Tap send there too.</p>
+      <p class="bk-err" id="bkErr" role="alert"></p></div>`;
     if(bkSent)h=`<div class="bk-confirm bk-sent" role="status">
-      <div class="oic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.8A8.5 8.5 0 1 1 21 11.5z"/></svg></div>
-      <h3 style="text-align:center">Finish in WhatsApp</h3>
-      <p style="font-size:.95rem;color:#5A6880">Tap send in WhatsApp so our team gets your request. <b>Nothing is booked until they reply to confirm.</b></p>
+      <div class="oic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h3 style="text-align:center">We have your request</h3>
+      <p style="font-size:.95rem;color:#5A6880"><b>Nothing is booked yet.</b> Our team will reply to confirm.</p>
       <div class="bk-final">
-        <a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(msg)}">Open WhatsApp Again</a>
+        <a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(msg)}">Send It on WhatsApp Too</a>
         <a class="btn btn-ghost" href="tel:+233596190530">Call Us</a>
       </div></div>`;
   }
@@ -1403,13 +1433,14 @@ function renderBk(){
   bkBody.querySelectorAll('[data-svc]').forEach(b=>b.addEventListener('click',()=>{bk.service=b.dataset.svc;renderBk()}));
   bkBody.querySelectorAll('[data-veh]').forEach(b=>b.addEventListener('click',()=>{bk.vehicle=b.dataset.veh;renderBk()}));
   const back=document.getElementById('bkBack'),next=document.getElementById('bkNext'),rs=document.getElementById('bkRestart');
-  if(back)back.addEventListener('click',()=>{saveFields();bkStep=Math.max(0,bkStep-1);renderBk()});
+  if(back)back.addEventListener('click',()=>{if(bkBusy)return;saveFields();bkStep=Math.max(0,bkStep-1);renderBk()});
   if(next)next.addEventListener('click',()=>{saveFields();
     if(bkStep===3&&(bk.name.trim().length<2||bk.phone.replace(/\D/g,'').length<7)){document.getElementById('bkErr').textContent='Please add your name and a phone or WhatsApp number, so our team can reply.';return}
     bkStep++;renderBk();bkBody.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'})});
-  if(rs)rs.addEventListener('click',()=>{bkSent=false;bkStep=0;renderBk()});
-  const wa=document.getElementById('bkWA');
-  if(wa)wa.addEventListener('click',openedWA);
+  if(rs)rs.addEventListener('click',()=>{if(bkBusy)return;bkSent=false;bkStep=0;renderBk()});
+  const sb=document.getElementById('bkSend'),wa=document.getElementById('bkWA');
+  if(sb)sb.addEventListener('click',submitBk);
+  if(wa)wa.addEventListener('click',submitBk);
   if(bkSent&&back)back.style.visibility='hidden';
 }
 function saveFields(){
