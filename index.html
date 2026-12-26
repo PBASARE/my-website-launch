@@ -274,6 +274,11 @@ nav.links a.on{color:var(--navy)}
 .bk-confirm .sumline{display:flex;justify-content:space-between;padding:.55rem 0;border-bottom:1px dashed rgba(31,56,100,.14);font-size:.92rem;text-align:left}
 .bk-confirm .sumline b{color:var(--navy)}
 .bk-confirm .sumline span{color:#75819D}
+.bk-note{margin-top:1.1rem;font-size:.88rem;color:#5A6880}
+.bk-err{margin-top:1rem;font-size:.88rem;font-weight:600;color:#A32D2D}
+.bk-err:empty{display:none}
+.bk-sent .oic{width:56px;height:56px;border-radius:50%;margin:0 auto 1rem;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold-soft),var(--amber));color:var(--navy-deep)}
+.vcard .car-view img,.vcard h3{cursor:pointer}
 .bk-final{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:1.6rem}
 
 /* ============ TRUST ============ */
@@ -861,6 +866,7 @@ footer{background:var(--ink);color:#94A0BE;padding:4rem 0 7.5rem}
       <p style="font-family:var(--disp);font-weight:700;font-size:.78rem;letter-spacing:.16em;color:#93A0BC;margin-bottom:.5rem">SERVICE OPTIONS</p>
       <div class="vtags" id="vmSvc" style="margin-bottom:1.5rem"></div>
       <div class="m-cta">
+        <button class="btn btn-gold" id="vmBook" type="button">Reserve This Car</button>
         <a class="btn btn-wa" id="vmWA" target="_blank" rel="noopener">Book on WhatsApp</a>
         <a class="btn btn-navy" href="tel:+233596190530">Call Now</a>
         <a class="btn btn-ghost" id="vmMail">Email</a>
@@ -1089,7 +1095,7 @@ function playLabels(){
   srLabels.forEach((l,i)=>setTimeout(()=>l.classList.add('show'),400+i*350));
 }
 new IntersectionObserver((es,ob)=>{if(es[0].isIntersecting){playLabels();ob.disconnect()}},{threshold:.35}).observe(document.getElementById('showroom'));
-document.getElementById('srBook').addEventListener('click',()=>{bk.vehicle=srStage.car;go('booking');renderBk()});
+document.getElementById('srBook').addEventListener('click',()=>startBk(srStage.car));
 document.getElementById('srDetail').addEventListener('click',()=>openModal(srStage.car));
 
 /* ================= FLEET CARDS ================= */
@@ -1101,12 +1107,12 @@ function vcard(key,i){
       <span class="badge-reg"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>2026 Registered</span>
     </div>
     <div class="car-view" data-cv="${key}">
-      <img src="${c.angles[c.start].src}" alt="${c.name}" data-ci="${c.start}" draggable="false">
+      <img src="${c.angles[c.start].src}" alt="${c.name}" data-ci="${c.start}" data-detail="${key}" draggable="false">
       <button class="cv-ar cv-l" data-cvdir="-1" type="button" aria-label="Previous photo"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="m14 6-6 6 6 6"/></svg></button>
       <button class="cv-ar cv-r" data-cvdir="1" type="button" aria-label="Next photo"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="m10 6 6 6-6 6"/></svg></button>
       <div class="cv-dots">${c.angles.map((x,i)=>`<i class="${i===c.start?'on':''}"></i>`).join('')}</div>
     </div>
-    <h3>${c.name}</h3>
+    <h3 data-detail="${key}">${c.name}</h3>
     <p class="vsub">${c.sub}</p>
     <p class="price">${priceTag(key)}</p>
     <div class="vtags">${c.best.map(b=>`<span>${b}</span>`).join('')}</div>
@@ -1133,7 +1139,7 @@ document.addEventListener('click',e=>{
     return;
   }
   const d=e.target.closest('[data-detail]');if(d)return openModal(d.dataset.detail);
-  const b=e.target.closest('[data-book]');if(b){bk.vehicle=b.dataset.book;go('booking');renderBk()}
+  const b=e.target.closest('[data-book]');if(b)startBk(b.dataset.book)
 });
 
 /* card tilt */
@@ -1165,6 +1171,7 @@ function openModal(key){
   document.getElementById('vmName').textContent=c.name;
   document.getElementById('vmPlate').textContent=c.plate;
   document.getElementById('vmPrice').innerHTML=priceTag(key);
+  document.getElementById('vmBook').onclick=()=>{vm.classList.remove('open');document.body.style.overflow='';startBk(key)};
   document.getElementById('vmTag').textContent=c.tag;
   document.getElementById('vmFeats').innerHTML=c.feats.map(f=>`<div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#C9A227" stroke-width="2.6"><path d="M20 6 9 17l-5-5"/></svg>${f}</div>`).join('');
   document.getElementById('vmSvc').innerHTML=['Chauffeuring','Airport pickup/dropoff','Intercity trips','Self-drive'].map(s=>`<span>${s}</span>`).join('');
@@ -1194,7 +1201,7 @@ function dtInput(cb){
   const inp=cin.querySelector('input');
   cin.querySelector('button').addEventListener('click',()=>{
     const v=inp.value?new Date(inp.value).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Flexible';
-    userSay(v);cin.innerHTML='';cb(v);
+    userSay(v);cin.innerHTML='';cb(v,inp.value);
   });
 }
 function fmtCar(k){return CARS[k].name}
@@ -1224,10 +1231,10 @@ function stepDrive(){
 }
 function stepPickup(){
   const note=A.drive==='Self-drive'?`<span class="note">✦ Self-drive is available across the whole fleet.</span>`:'';
-  bot(`Great choice. <b>When should we have the car ready?</b> (pickup date & time)${note}`,()=>dtInput(v=>{A.pickup=v;stepReturn()}));
+  bot(`Great choice. <b>When should we have the car ready?</b> (pickup date & time)${note}`,()=>dtInput((v,raw)=>{A.pickup=v;A.pickupRaw=raw;stepReturn()}));
 }
 function stepReturn(){
-  bot(`And <b>when will you return it?</b>`,()=>dtInput(v=>{A.ret=v;stepPref()}));
+  bot(`And <b>when will you return it?</b>`,()=>dtInput((v,raw)=>{A.ret=v;A.retRaw=raw;stepPref()}));
 }
 function stepPref(){
   bot(`Almost there — do you have a <b>preferred vehicle</b>?<span class="note">✦ Car rental prices: ${Object.keys(CARS).map(k=>`${CARS[k].name} ${perDay(k)}`).join(', ')}.</span>`,()=>{
@@ -1252,7 +1259,7 @@ function stepSummary(){
       <div class="sum-actions">
         <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="${waLink(msg)}">Continue on WhatsApp</a>
         <a class="btn btn-gold btn-sm" href="tel:+233596190530">Call to Confirm</a>
-        <a class="btn btn-ghost btn-sm" href="mailto:${MAIL}?subject=${encodeURIComponent('Booking request — '+c.name)}&body=${encodeURIComponent(msg)}">Send Booking Request</a>
+        <button class="btn btn-ghost btn-sm" type="button" data-chatbook="${rec}">Send Booking Request</button>
       </div>
     </div>`);
     log.scrollTop=log.scrollHeight;
@@ -1265,7 +1272,13 @@ function openChat(){covr.classList.add('open');document.body.style.overflow='hid
 function closeChat(){covr.classList.remove('open');document.body.style.overflow=''}
 document.getElementById('aifab').addEventListener('click',openChat);
 document.getElementById('cclose').addEventListener('click',closeChat);
-covr.addEventListener('click',e=>{if(e.target===covr)closeChat()});
+covr.addEventListener('click',e=>{
+  if(e.target===covr)return closeChat();
+  const b=e.target.closest('[data-chatbook]');if(!b)return;
+  bk.service=A.drive==='Self-drive'?'Self-Drive Rental':{'Airport pickup / dropoff':'Airport Pickup / Dropoff','Intercity trip':'Intercity Trip'}[A.trip]||'Chauffeuring';
+  bk.pickupRaw=A.pickupRaw;bk.pickup=A.pickup;bk.retRaw=A.retRaw;bk.ret=A.ret;
+  bkSent=false;bkStep=3;closeChat();startBk(b.dataset.chatbook);
+});
 const aiPrev=document.getElementById('aiPreview');
 aiPrev.addEventListener('click',openChat);
 aiPrev.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openChat()}});
@@ -1305,7 +1318,10 @@ if(fv){
 
 /* ================= BOOKING FLOW ================= */
 const bk={service:null,vehicle:null,pickup:'',pickupLoc:'Lancaster Hotel, Accra',ret:'',name:'',phone:'',email:''};
-let bkStep=0;
+let bkStep=0,bkSent=false;
+function startBk(k){if(bkSent){bkSent=false;bkStep=0}bk.vehicle=k;go('booking');renderBk()}
+/* the visitor sends the request on WhatsApp; afterwards the page says how to finish */
+function openedWA(){setTimeout(()=>{bkSent=true;if(bkStep===4)renderBk()},600)}
 const SVC=[
   {k:'Chauffeuring',d:'A professional driver for your day',ic:'<path d="M4 10c0-2 3.6-4 8-4s8 2 8 4M3.5 10h17c.6 0 1 .5.9 1.1l-.3 1.4a1 1 0 0 1-1 .8H4a1 1 0 0 1-1-.8l-.3-1.4c-.2-.6.2-1.1.8-1.1Z"/><path d="M8 13.3c1 .9 2.4 1.4 4 1.4s3-.5 4-1.4"/>'},
   {k:'Airport Pickup / Dropoff',d:'Flight-timed transfers',ic:'<path d="M2 16.5 21.5 11c1-.3 1.6-1.3 1.3-2.2-.3-1-1.3-1.5-2.3-1.2l-4.8 1.4L8 5 5.7 5.7l4.6 5-4.9 1.4-2.6-1.6-1.8.5 2.2 3.9.8 1.6Z"/><path d="M4 20h17"/>'},
@@ -1350,12 +1366,12 @@ function renderBk(){
       <div class="fld"><label>FULL NAME</label><input type="text" id="f-name" placeholder="Kofi Mensah" value="${bk.name}"></div>
       <div class="fld"><label>PHONE / WHATSAPP</label><input type="tel" id="f-phone" placeholder="+233 …" value="${bk.phone}"></div>
       <div class="fld" style="grid-column:1/-1"><label>EMAIL (OPTIONAL)</label><input type="email" id="f-email" placeholder="you@example.com" value="${bk.email}"></div>
-    </div>`;
+    </div><p class="bk-err" id="bkErr" role="alert"></p>`;
   }
   if(bkStep===4){
     const veh=bk.vehicle&&bk.vehicle!=='any'?CARS[bk.vehicle].name:'All Wheels recommendation';
     const msg=bookingMsg();
-    h=`<h3 style="text-align:center">Confirm your booking</h3><div class="bk-confirm">
+    h=`<h3 style="text-align:center">Check your request</h3><div class="bk-confirm">
       <div class="sumline"><span>Service</span><b>${bk.service||'—'}</b></div>
       <div class="sumline"><span>Vehicle</span><b>${veh}</b></div>${CARS[bk.vehicle]?`
       <div class="sumline"><span>Car rental</span><b>${perDay(bk.vehicle)}</b></div>`:''}
@@ -1363,11 +1379,20 @@ function renderBk(){
       <div class="sumline"><span>Return</span><b>${bk.ret||'Flexible'}</b></div>
       <div class="sumline"><span>Name</span><b>${bk.name||'—'}</b></div>
       <div class="sumline"><span>Phone</span><b>${bk.phone||'—'}</b></div>
-      <p style="margin-top:1.2rem;font-size:.88rem;color:#75819D">${CARS[bk.vehicle]&&bk.service&&bk.service!=="Self-Drive Rental"?"The price shown is for renting the car. The team will confirm the price for your trip. ":""}Send it through and the team confirms availability right away.</p>
+      <p style="margin-top:1.2rem;font-size:.88rem;color:#75819D">${CARS[bk.vehicle]&&bk.service&&bk.service!=="Self-Drive Rental"?"The price shown is for renting the car. The team will confirm the price for your trip. ":""}This is a request. <b>Nothing is booked until our team replies to confirm.</b></p>
       <div class="bk-final">
-        <a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(msg)}">Confirm on WhatsApp</a>
-        <a class="btn btn-navy" href="tel:+233596190530">Call to Confirm</a>
+        <a class="btn btn-wa" id="bkWA" target="_blank" rel="noopener" href="${waLink(msg)}">Send Request on WhatsApp</a>
+        <a class="btn btn-navy" href="tel:+233596190530">Call Us</a>
         <a class="btn btn-ghost" href="mailto:${MAIL}?subject=${encodeURIComponent('Booking request — All Wheels GH')}&body=${encodeURIComponent(msg)}">Email Request</a>
+      </div>
+      <p class="bk-note">WhatsApp opens with your details filled in. Tap send there so our team gets your request.</p></div>`;
+    if(bkSent)h=`<div class="bk-confirm bk-sent" role="status">
+      <div class="oic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.8A8.5 8.5 0 1 1 21 11.5z"/></svg></div>
+      <h3 style="text-align:center">Finish in WhatsApp</h3>
+      <p style="font-size:.95rem;color:#5A6880">Tap send in WhatsApp so our team gets your request. <b>Nothing is booked until they reply to confirm.</b></p>
+      <div class="bk-final">
+        <a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(msg)}">Open WhatsApp Again</a>
+        <a class="btn btn-ghost" href="tel:+233596190530">Call Us</a>
       </div></div>`;
   }
   bkBody.innerHTML=h;
@@ -1379,8 +1404,13 @@ function renderBk(){
   bkBody.querySelectorAll('[data-veh]').forEach(b=>b.addEventListener('click',()=>{bk.vehicle=b.dataset.veh;renderBk()}));
   const back=document.getElementById('bkBack'),next=document.getElementById('bkNext'),rs=document.getElementById('bkRestart');
   if(back)back.addEventListener('click',()=>{saveFields();bkStep=Math.max(0,bkStep-1);renderBk()});
-  if(next)next.addEventListener('click',()=>{saveFields();bkStep++;renderBk();bkBody.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'})});
-  if(rs)rs.addEventListener('click',()=>{bkStep=0;renderBk()});
+  if(next)next.addEventListener('click',()=>{saveFields();
+    if(bkStep===3&&(bk.name.trim().length<2||bk.phone.replace(/\D/g,'').length<7)){document.getElementById('bkErr').textContent='Please add your name and a phone or WhatsApp number, so our team can reply.';return}
+    bkStep++;renderBk();bkBody.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'})});
+  if(rs)rs.addEventListener('click',()=>{bkSent=false;bkStep=0;renderBk()});
+  const wa=document.getElementById('bkWA');
+  if(wa)wa.addEventListener('click',openedWA);
+  if(bkSent&&back)back.style.visibility='hidden';
 }
 function saveFields(){
   const fmt=v=>v?new Date(v).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
@@ -1396,6 +1426,7 @@ function saveFields(){
 function bookingMsg(){
   const veh=bk.vehicle&&bk.vehicle!=='any'?CARS[bk.vehicle].name:'Best available (recommend for me)';
   let m=`Hello All Wheels GH! Booking request:\n• Service: ${bk.service||'—'}\n• Vehicle: ${veh}\n• Pickup: ${bk.pickup||'Flexible'} — ${bk.pickupLoc}\n• Return: ${bk.ret||'Flexible'}\n• Name: ${bk.name||'—'}\n• Phone: ${bk.phone||'—'}`;
+  if(bk.email)m+=`\n• Email: ${bk.email}`;
   if(bk.notes)m+=`\n• Notes: ${bk.notes}`;
   return m+`\nPlease confirm availability. Thank you!`;
 }
