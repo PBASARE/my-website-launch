@@ -497,6 +497,8 @@ footer{background:var(--ink);color:#94A0BE;padding:4rem 0 7.5rem}
 .trip-t li b{font-family:var(--disp);color:#fff}
 .trip-fuel{display:flex;align-items:center;justify-content:center;gap:.7rem;margin-top:1.8rem;font-size:.95rem;color:#C2CCE3}
 .trip-fuel svg{flex:none;color:var(--gold-soft)}
+.trip-days{text-align:center;margin-top:.7rem;font-size:.95rem;color:#C2CCE3}
+.trip-days a{color:var(--gold-soft);font-weight:700;text-decoration:underline;text-underline-offset:.2em;white-space:nowrap}
 .bk-more{margin-top:1.3rem}
 .bk-more>span{display:block;font-family:var(--disp);font-weight:700;font-size:.9rem;color:var(--navy);margin-bottom:.55rem}
 .bk-more>div{display:flex;flex-wrap:wrap;gap:.55rem}
@@ -677,6 +679,7 @@ footer{background:var(--ink);color:#94A0BE;padding:4rem 0 7.5rem}
         </article>
       </div>
       <p class="trip-fuel rv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M7 7h4M14 11h2a2 2 0 0 1 2 2v3.5a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg><span>Full-day and out-of-town cars come with a full tank. Please return it full.</span></p>
+      <p class="trip-days rv">Booking for several days? <a href="https://wa.me/233596190530?text=Hello%20All%20Wheels%20GH%2C%20I%27d%20like%20to%20book%20a%20car%20for%20several%20days.%20Is%20there%20a%20discount%3F">Ask us about a discount.</a></p>
     </div>
   </section>
 
@@ -1397,7 +1400,7 @@ function stepPref(){
 function stepSummary(){
   const{rec,why}=recommend();
   const c=CARS[rec];
-  bot(`Perfect ✦ Based on your trip, I recommend the <b>${c.name}</b> — ${why}. The price: <b>${tripPrice(A.t,rec,A.town)}</b>. ${fuelNote(A.t)} Here's your booking summary:`,()=>{
+  bot(`Perfect ✦ Based on your trip, I recommend the <b>${c.name}</b> — ${why}. The price: <b>${tripPrice(A.t,rec,A.town)}</b>. ${fuelNote(A.t)}${TRIPS[A.t]&&!TRIPS[A.t].price?' Booking for several days? Ask us about a discount.':''} Here's your booking summary:`,()=>{
     const msg=`Hello All Wheels GH! Booking request:\n• Trip: ${A.trip}${A.town?': '+A.town:''}, ${A.drive==='I will drive'?'self-drive':'with a driver'}\n• Price shown: ${tripPrice(A.t,rec,A.town)}\n• Pickup: ${A.pickup}\n• Return: ${A.ret}\n• Vehicle: ${c.name} (Budget Collection)\nPlease confirm availability. Thank you!`;
     log.insertAdjacentHTML('beforeend',`<div class="sum-card">
       <h4>BOOKING SUMMARY</h4>
