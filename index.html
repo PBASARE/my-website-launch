@@ -537,6 +537,107 @@ footer{background:var(--ink);color:#94A0BE;padding:4rem 0 7.5rem}
 @media(max-width:640px){.deal{flex-direction:column;align-items:stretch;padding:1.15rem 1.2rem}}
 @media(max-width:720px){.tbl-trips tr>:nth-child(2){display:none}}
 @media(max-width:640px){.trip-grid{grid-template-columns:1fr;gap:1rem}.trip{display:grid;grid-template-columns:auto 1fr;column-gap:1rem;padding:1.25rem 1.2rem}.trip .ic{grid-row:1/3;margin:0;align-self:center}.trip-p{margin:.1rem 0 0}.trip-p b{font-size:1.65rem}.trip-l{grid-column:1/-1;margin:.8rem 0 .9rem}.trip-t{grid-column:1/-1;margin:-.3rem 0 .9rem}.trip-n{grid-column:1/-1;margin:-.55rem 0 1rem}.trip .btn{grid-column:1/-1}.trip-fuel{align-items:flex-start;justify-content:flex-start}}
+/* ============ LAYOUT, Dec 31, 2026 ============ */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero-ctas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:410px}
+.hero-ctas .btn{padding-left:.8rem;padding-right:.8rem}
+/* a shorter mirror under the cars, so prices and buttons come sooner */
+.car-refl{aspect-ratio:900/200;object-fit:cover;object-position:bottom}
+/* the floor line of the showroom would cross the price now */
+.sr-shell::before{display:none}
+.stage-glass{inset:4% 2% 16%}
+.stay-sec .stay-card{margin-top:0}
+/* the offer: one home, one car */
+.deal-pics{flex:none;display:flex;align-items:center}
+.deal-pics img{width:128px;height:96px;object-fit:cover;border-radius:16px;border:2px solid #D8B76F;background:#fff}
+.deal-pics i{flex:none;width:34px;height:34px;margin:0 -9px;z-index:1;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,var(--amber),var(--gold));color:var(--navy-deep);font:800 1.35rem/1 var(--disp);box-shadow:0 0 0 3px #101A33}
+.deal .deal-t{flex:1}
+.deal .deal-t b{font-size:1.35rem}
+.deal{max-width:980px}
+.aifab{transition:transform .35s var(--ease),padding .3s var(--ease)}
+.aifab span{max-width:7rem;overflow:hidden;white-space:nowrap;transition:max-width .3s var(--ease),opacity .2s}
+@media(max-width:1559px){.aifab.mini{padding:.4rem;gap:0}.aifab.mini span{max-width:0;opacity:0}}
+.aifab.mini:hover,.aifab.mini:focus-visible{padding-right:1.25rem;gap:.6rem}
+.aifab.mini:hover span,.aifab.mini:focus-visible span{max-width:7rem;opacity:1}
+.bk-confirm .sumline{gap:1.2rem}.bk-confirm .sumline b{text-align:right}
+@media(max-width:1020px){
+  .scroll-cue{display:none}
+  .hero-actions{display:contents}
+  .hero-ctas{grid-area:ctas;margin-bottom:0}.hero-facts{grid-area:facts}
+  .hero-grid{grid-template-areas:"copy" "ctas" "stage" "facts";row-gap:1.4rem}
+}
+/* the cars and the studio follow each other now, so one gap between them is enough */
+#fleet-home{padding-bottom:clamp(1.2rem,3vw,2.4rem)}
+@media(max-width:1020px){
+  /* Abena lives in the bottom bar here, so nothing floats over the page */
+  .aifab{display:none}
+  .mbar{background:rgba(255,255,255,.94)}
+  .mbar-in{grid-template-columns:repeat(5,minmax(0,1fr));align-items:end}
+  .mbar a,.mbar button{white-space:nowrap}
+  .mbar .m-abena{display:flex;flex-direction:column;align-items:center;gap:.2rem;font-family:var(--disp);font-weight:700;font-size:.64rem;color:var(--navy);padding:0 0 .4rem}
+  .m-abena img{width:42px;height:42px;margin-top:-20px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);box-shadow:0 6px 16px -6px rgba(13,27,56,.6)}
+  .mbar{display:block}
+  .mbar-in{max-width:620px;margin:0 auto}
+  body{padding-bottom:72px}
+}
+@media(max-width:720px){
+  section{padding:3.2rem 0}
+  .hero{padding:6rem 0 2.4rem}
+  .hero h1{font-size:clamp(1.95rem,9vw,2.6rem);margin:.6rem 0 .8rem}
+  .hero-ctas{max-width:none;gap:.65rem}
+  .hero-ctas{grid-template-columns:1fr 1.2fr}
+  .hero-ctas .btn{padding:.85rem .5rem;font-size:.92rem}
+  .stage-plate,.drag-hint{bottom:3.3rem}
+  .pagehead{padding:6rem 0 0}
+  .pagehead+section{padding-top:1.6rem!important}
+  .deal-pics{justify-content:center}
+  .deal-pics img{width:calc(50% - 8px);height:auto;aspect-ratio:4/3}
+  .deal .deal-t{text-align:center}
+  .deal .deal-t b{font-size:1.5rem}
+  .film-snd{top:1rem;bottom:auto;right:1rem}
+  .loc-media .map{aspect-ratio:16/10!important}.map-pin{top:58%}
+  .trust-grid{gap:.7rem;margin-top:1.8rem}
+  .tcard{padding:1rem 1.1rem}
+  .spoke{margin-bottom:1.6rem}
+}
+@media(min-width:641px) and (max-width:860px){.deal{flex-wrap:wrap}.deal .deal-t{flex:1 1 300px}.deal .btn{flex:1 1 100%}}
+@media(max-width:340px){.hero-ctas .btn{font-size:.84rem}}
+@media(min-width:721px) and (max-width:960px){.nav{gap:1.2rem}nav.links{gap:1.05rem}nav.links a{font-size:.84rem;white-space:nowrap}.logo-img{height:38px}}
+/* the banner: one car after the other, like a video */
+.show{grid-area:stage;position:relative;display:grid;background:#fff;border:1px solid rgba(31,56,100,.1);border-radius:28px;box-shadow:var(--shadow-lg);overflow:hidden;padding-bottom:2.6rem}
+.sh-slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s}
+.sh-slide.on{opacity:1;visibility:visible;transition:opacity .7s ease}
+.sh-cap{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;padding:1.3rem 1.5rem 0;position:relative;z-index:1}
+.sh-cap>b{font-family:var(--disp);font-weight:800;font-size:1.35rem;letter-spacing:-.02em;line-height:1.3;white-space:nowrap;color:var(--navy)}
+.show .price{flex:none;display:block;margin:0;text-align:right;line-height:1.35}
+.show .price b{color:#AB7800}.show .price small{display:none}.show .price .usd{margin-top:-.1rem}
+/* the old name leaves before the new one comes, so the two never overlap */
+.sh-slide .sh-cap{opacity:0;transition:opacity .16s ease}
+.sh-slide.on .sh-cap{opacity:1;transition:opacity .28s ease .18s}
+.sh-pic{height:clamp(240px,27vw,370px);position:relative}
+.sh-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transform:scale(.92)}
+.sh-pic{-webkit-mask-image:linear-gradient(180deg,#000 86%,transparent);mask-image:linear-gradient(180deg,#000 86%,transparent)}
+.sh-slide.on .sh-pic img,.sh-slide.was .sh-pic img{animation:glide 3.8s linear both}
+@keyframes glide{from{transform:scale(.92)}to{transform:scale(1.05)}}
+.show.paused .sh-pic img{animation-play-state:paused}
+.sh-ui{position:absolute;left:0;right:0;bottom:.7rem;z-index:2;display:flex;justify-content:center;align-items:center;gap:.2rem}
+.sh-dot{width:28px;height:28px;display:grid;place-items:center}
+.sh-dot::before{content:"";width:9px;height:9px;border-radius:99px;background:rgba(31,56,100,.25);transition:width .3s,background .3s}
+.sh-dot.on::before{width:22px;background:var(--gold)}
+.sh-pause{width:30px;height:30px;margin-left:.3rem;border-radius:50%;display:grid;place-items:center;color:var(--navy);background:rgba(255,255,255,.9);border:1px solid rgba(31,56,100,.18)}
+.i-play,.show.paused .i-pause{display:none}.show.paused .i-play{display:block}
+@media(max-width:1020px){.sh-pic{height:clamp(240px,44vw,400px)}}
+@media(max-width:720px){
+  .hero{padding-top:5.4rem}
+  .show{border-radius:22px;padding-bottom:2.2rem}
+  .sh-cap{padding:.8rem 1rem 0}.sh-cap>b{font-size:1.12rem}
+  .show .price b{font-size:1.2rem}.show .price .usd{font-size:.98rem}
+  .sh-pic{height:clamp(150px,calc(100svh - 545px),215px)}
+  .sh-ui{bottom:.45rem}
+}
+/* short phone screens, such as an iPhone with the browser's bars showing: the whole car still fits */
+@media(max-width:720px) and (max-height:720px){.hero-grid{row-gap:.85rem}.hero h1{margin:.4rem 0 .5rem}.hero-ctas{gap:.55rem}.hero-ctas .btn{padding-top:.7rem;padding-bottom:.7rem}.hero .lead{font-size:.95rem;line-height:1.45}.sh-cap{padding-top:.6rem}.sh-pic{height:138px}}
+@media(prefers-reduced-motion:reduce){.sh-pic img,.sh-slide.on .sh-pic img,.sh-slide.was .sh-pic img{animation:none!important;transform:none}.sh-pause{display:none}}
 </style>
 <noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 </head>
@@ -550,8 +651,8 @@ footer{background:var(--ink);color:#94A0BE;padding:4rem 0 7.5rem}
     </a>
     <nav class="links" aria-label="Main">
       <a href="/" data-go="home" class="on">Home</a>
+      <a href="/#services" data-go="home" data-anchor="#services">Prices</a>
       <a href="/fleet/" data-go="fleet">Fleet</a>
-      <a href="/#services" data-go="home" data-anchor="#services">Services</a>
       <a href="/#booking" data-go="booking">Book Now</a>
       <a href="/work-and-pay/" data-go="riders">Riders</a>
       <a href="/#contact" data-go="contact">Contact</a>
@@ -566,8 +667,8 @@ footer{background:var(--ink);color:#94A0BE;padding:4rem 0 7.5rem}
 </header>
 <div class="mnav" id="mnav">
   <a href="/" data-go="home">Home</a>
+  <a href="/#services" data-go="home" data-anchor="#services">Prices</a>
   <a href="/fleet/" data-go="fleet">Fleet</a>
-  <a href="/#services" data-go="home" data-anchor="#services">Services</a>
   <a href="/#booking" data-go="booking">Book Now</a>
   <a href="/work-and-pay/" data-go="riders">Riders — Work &amp; Pay</a>
   <a href="/#contact" data-go="contact">Contact</a>
@@ -592,9 +693,15 @@ footer{background:var(--ink);color:#94A0BE;padding:4rem 0 7.5rem}
         <h1 class="rv d1">Premium Car Rentals<br>in <span class="accra">Accra.</span></h1>
         <p class="lead rv d2">Book comfortable, reliable and well-maintained vehicles for airport pickups, chauffeuring, intercity trips and self-drive options.</p>
       </div>
-      <div class="stage rv d2" id="heroStage" tabindex="0" role="img" aria-roledescription="rotatable vehicle viewer" aria-label="Toyota RAV4 — drag, use arrows, or press left and right to rotate"></div>
+      <div class="show rv d2" id="heroShow" role="group" aria-roledescription="carousel" aria-label="Our three cars and their prices">
+        <div class="sh-slide on"><div class="sh-cap"><b>Toyota RAV4</b><p class="price sh-price"></p></div><div class="sh-pic"><img src="/assets/cars/toyota-rav4-rental-accra-front-angle.v1.webp" fetchpriority="high" width="900" height="551" alt="Toyota RAV4 rental in Accra, front view"></div></div>
+        <div class="sh-slide" aria-hidden="true"><div class="sh-cap"><b>Hyundai Tucson</b><p class="price sh-price"></p></div><div class="sh-pic"><img decoding="async" width="900" height="512" alt="Hyundai Tucson rental in Accra, front view"></div></div>
+        <div class="sh-slide" aria-hidden="true"><div class="sh-cap"><b>Nissan Rogue</b><p class="price sh-price"></p></div><div class="sh-pic"><img decoding="async" width="900" height="602" alt="Nissan Rogue rental in Accra, rear view"></div></div>
+        <div class="sh-ui"><button type="button" class="sh-dot on" aria-current="true" aria-label="Show the Toyota RAV4"></button><button type="button" class="sh-dot" aria-current="false" aria-label="Show the Hyundai Tucson"></button><button type="button" class="sh-dot" aria-current="false" aria-label="Show the Nissan Rogue"></button><button type="button" class="sh-pause" id="shPause" aria-label="Pause the moving pictures"><svg class="i-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button></div>
+      </div>
       <div class="hero-actions">
         <div class="hero-ctas rv d3">
+          <a class="btn btn-gold" href="/#services" data-go="home" data-anchor="#services">See prices</a>
           <a class="btn btn-wa" href="https://wa.me/233596190530?text=Hello%20All%20Wheels%20GH%2C%20I%27d%20like%20to%20book%20a%20vehicle." target="_blank" rel="noopener">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.7 1.8.8 1.9c.1.1.1.3 0 .5-.1.2-.2.3-.3.5l-.5.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1.2-.2.7-.9.9-1.2.2-.3.4-.2.6-.1l1.8.8c.2.1.4.2.5.3 0 .1 0 .5-.2 1Z"/></svg>
             Book on WhatsApp</a>
@@ -620,51 +727,6 @@ footer{background:var(--ink);color:#94A0BE;padding:4rem 0 7.5rem}
       <span>ALL 2026 REGISTERED <i>✦</i> BUDGET COLLECTION <i>✦</i> LANCASTER HOTEL, ACCRA <i>✦</i> CHAUFFEUR &amp; SELF-DRIVE <i>✦</i> AIRPORT PICKUP &amp; DROPOFF <i>✦</i> INTERCITY TRIPS <i>✦</i> +233 596 190 530 <i>✦</i></span>
     </div>
   </div>
-
-  <!-- AI ASSISTANT -->
-  <section class="dark" id="assistant">
-    <div class="wrap ai-grid">
-      <div>
-        <span class="eyebrow rv">AI-native booking</span>
-        <h2 class="h2 rv d1" style="margin:.8rem 0 1rem">Tell the concierge<br>where you're going.</h2>
-        <p class="lead rv d2">Answer a few quick questions and Abena, our automated helper, matches you with the right vehicle and service — then hands the booking straight to WhatsApp. No forms, no waiting.</p>
-        <div class="ai-points rv d3">
-          <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F4A623" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Smart vehicle recommendations for airport, intercity and business trips</div>
-          <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F4A623" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Chauffeur or self-drive — the concierge helps you choose</div>
-          <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F4A623" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>Finishes with a ready-to-send WhatsApp booking summary</div>
-        </div>
-      </div>
-      <div class="chatbox rv d2" id="aiPreview" style="cursor:pointer" role="button" tabindex="0" aria-label="Open the chat with Abena, the All Wheels automated helper">
-        <div class="chat-head">
-          <img class="chat-face" src="/assets/abena-helper.v1.webp" width="144" height="144" alt="">
-          <div><b>Abena</b><small>Automated helper · replies instantly</small></div>
-        </div>
-        <div class="ai-preview-log" aria-hidden="true">
-          <div class="msg bot">Akwaaba! 👋 I'm Abena, the All Wheels concierge. Where is your trip taking you?</div>
-          <div class="msg user">Airport pickup, Friday evening</div>
-          <div class="msg bot">Nice — for airport runs most guests choose a <b>chauffeur</b> so we handle the timing. I'd suggest the <b>Toyota RAV4</b>. Shall I prepare your booking?</div>
-        </div>
-        <div class="ai-open">
-          <button class="btn btn-gold" id="aiOpen"><span style="margin-right:.1rem">✦</span> Chat with Abena</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FLEET -->
-  <section id="fleet-home">
-    <div class="wrap">
-      <div class="fleet-head">
-        <div>
-          <span class="eyebrow rv">The fleet</span>
-          <h2 class="h2 rv d1" style="margin-top:.7rem">Reliable rides for every trip</h2>
-        </div>
-        <a href="/fleet/" class="btn btn-ghost rv d2" data-go="fleet">View full fleet
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-      <div class="fleet-grid" id="fleetGridHome"></div>
-    </div>
-  </section>
 
   <!-- TRIPS AND PRICES: the same prices are in TRIPS in the script below -->
   <section class="dark" id="services">
@@ -706,9 +768,24 @@ footer{background:var(--ink);color:#94A0BE;padding:4rem 0 7.5rem}
           <a class="btn btn-gold btn-sm" href="/?trip=out#booking" data-trip="out">Book a trip</a>
         </article>
       </div>
-      <div class="deal rv"><div><b>Home + car: 10% off both</b><span>Book a Primahem home directly for three nights or more, and a car with us. Airport pickup is free too, from three nights at the Accra home and seven nights at a Tema home. Our team takes the 10% off when it confirms your home and your car.</span></div><a class="btn btn-ph btn-sm" href="https://primahem.com/properties/" target="_blank" rel="noopener">See the homes</a></div>
+      <div class="deal rv"><div class="deal-pics"><img src="/assets/deal-home.v1.webp" width="480" height="360" alt="Home: a white two-storey Primahem home" loading="lazy" decoding="async"><i aria-hidden="true">+</i><span class="sr">+</span><img src="/assets/deal-car.v1.webp" width="480" height="360" alt="Car: a red Hyundai Tucson from All Wheels" loading="lazy" decoding="async"></div><div class="deal-t"><b>10% off both</b><span>Book a Primahem home directly for three nights or more, and a car with us. Airport pickup is free too, from three nights at the Accra home and seven nights at a Tema home. Our team takes the 10% off when it confirms your home and your car.</span></div><a class="btn btn-ph btn-sm" href="https://primahem.com/properties/" target="_blank" rel="noopener">See the homes</a></div>
       <p class="trip-fuel rv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M7 7h4M14 11h2a2 2 0 0 1 2 2v3.5a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg><span>Full-day and out-of-town cars come with a full tank. Please return it full.</span></p>
       <p class="trip-days rv">Booking for several days? <a href="https://wa.me/233596190530?text=Hello%20All%20Wheels%20GH%2C%20I%27d%20like%20to%20book%20a%20car%20for%20several%20days.%20Is%20there%20a%20discount%3F">Ask us about a discount.</a></p>
+    </div>
+  </section>
+
+  <!-- FLEET -->
+  <section id="fleet-home">
+    <div class="wrap">
+      <div class="fleet-head">
+        <div>
+          <span class="eyebrow rv">The fleet</span>
+          <h2 class="h2 rv d1" style="margin-top:.7rem">Reliable rides for every trip</h2>
+        </div>
+        <a href="/fleet/" class="btn btn-ghost rv d2" data-go="fleet">View full fleet
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="fleet-grid" id="fleetGridHome"></div>
     </div>
   </section>
 
@@ -746,22 +823,6 @@ footer{background:var(--ink);color:#94A0BE;padding:4rem 0 7.5rem}
     </div>
   </section>
 
-  <!-- BRAND FILM -->
-  <section class="film" id="film">
-    <video id="filmVid" muted loop playsinline preload="none" poster="/assets/all-wheels-gh-film-poster.v1.webp" src="/assets/all-wheels-gh-film.v1.mp4" aria-label="All Wheels GH brand film — Hyundai Tucson on the road"></video>
-    <div class="film-scrim"></div>
-    <div class="wrap film-copy">
-      <span class="eyebrow rv">The All Wheels standard</span>
-      <h2 class="h2 rv d1" style="margin:.7rem 0 .8rem">Move with purpose.</h2>
-      <p class="lead rv d2" style="margin-bottom:1.6rem">Clean, road-ready vehicles and drivers who treat every trip like it matters — because it does.</p>
-      <div class="rv d3" style="display:flex;gap:.8rem;flex-wrap:wrap">
-        <a href="/#booking" class="btn btn-gold" data-go="booking">Book Your Ride</a>
-        <a href="/fleet/" class="btn btn-ghost" style="border-color:rgba(255,255,255,.35);color:#fff" data-go="fleet">See the Fleet</a>
-      </div>
-    </div>
-    <button class="film-snd" id="filmSnd" aria-label="Toggle sound"></button>
-  </section>
-
   <!-- TRUST -->
   <section>
     <div class="wrap">
@@ -777,22 +838,6 @@ footer{background:var(--ink);color:#94A0BE;padding:4rem 0 7.5rem}
         <div class="tcard rv d1"><div class="tic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></div><div><b>All 2026 registered</b><p>A young fleet on fresh Ghana registrations.</p></div></div>
         <div class="tcard rv d2"><div class="tic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div><div><b>Convenient Lancaster Hotel location</b><p>Easy pickup for guests, visitors and airport transfers.</p></div></div>
       </div>
-    </div>
-  </section>
-
-  <!-- PLACE TO STAY (Primahem) -->
-  <section style="padding-top:0">
-    <div class="wrap"><a class="stay-card" href="https://primahem.com/properties/" target="_blank" rel="noopener"><img src="/assets/primahem-home-tema.v1.webp" width="960" height="640" alt="Maple Hill, a white two-storey Primahem home in Tema" loading="lazy" decoding="async"><span class="stay-t"><b>Need a place to stay? We’ve got you.</b><span>12 furnished homes in Accra and Tema, with our partner Primahem.</span><span class="stay-deal">Book a home directly for three nights or more, and a car too: 10% off both. Airport pickup is free too, from three nights at the Accra home and seven nights at a Tema home.</span></span><span class="stay-side"><span class="btn btn-ph btn-sm stay-go">See the homes</span><span class="stay-p">Homes from <b>US$49</b> a night</span></span></a></div>
-  </section>
-
-  <!-- QUESTIONS -->
-  <section id="questions" style="padding-top:0">
-    <div class="wrap">
-      <div style="text-align:center">
-        <span class="eyebrow">Good to know</span>
-        <h2 class="h2" style="margin:.7rem 0 .6rem">Renting a car in Accra: your questions</h2>
-      </div>
-      <div class="faq"><details open><summary>How much does it cost to rent a car in Accra?</summary><p>At All Wheels GH, the Hyundai Tucson is GH₵800 a day. The Toyota RAV4 and the Nissan Rogue are GH₵890 a day each. That is for a full day and includes a driver if you want one. An airport transfer within Accra is GH₵400 one way. For Tema and farther, ask us. A half day of 5 hours is GH₵600. Both include a driver and fuel. Trips outside Accra start from GH₵1,100 a day.</p></details><details><summary>Which cars can I rent?</summary><p>A Hyundai Tucson at GH₵800 a day, and a Toyota RAV4 or a Nissan Rogue at GH₵890 a day each. All three have five seats and were registered in Ghana in 2026.</p></details><details><summary>Can I rent a car with a driver?</summary><p>Yes. Every car comes with a driver if you want one, and the daily price stays the same. <a href="/chauffeur-service/">See our chauffeur service</a>.</p></details><details><summary>Can I drive the car myself?</summary><p>Yes, self-drive is available on all three cars. The team tells you what licence and ID to bring before you collect the car. <a href="/self-drive/">Read the self-drive guide</a>.</p></details><details><summary>Do you do airport pickup in Accra?</summary><p>Yes. We pick up and drop off at Accra International Airport, formerly Kotoka. Our pickup point at Lancaster Accra Hotel is about 3 km from the airport. A transfer within Accra is GH₵400 one way, with a driver and fuel included. For Tema and farther, ask us and we confirm the price. Send us your flight number and we plan the pickup around it. <a href="/airport-pickup/">More on airport pickup</a>.</p></details><details><summary>Can I take the car outside Accra?</summary><p>Yes. We do intercity trips to places like Kumasi, Cape Coast, Takoradi and Akosombo. Prices start from GH₵1,100 a day, with a driver included if you want one. <a href="/intercity-trips/">See distances and drive times</a>.</p></details><details><summary>How do I book a car?</summary><p>Use the booking form on this page or message us on WhatsApp with your dates and the car you want. Our team confirms every reservation with you personally.</p></details><details><summary>Where do I pick up the car?</summary><p>At Lancaster Accra Hotel on Liberation Road. You can also ask for the airport or your own address when you book. Bookings are taken daily from 7am to 9pm GMT.</p></details><details><summary>Where can I stay in Accra?</summary><p>Our partner <a href="https://primahem.com/" target="_blank" rel="noopener">Primahem</a> has 12 furnished homes and rooms in Accra and Tema, from US$49 a night.</p></details><details><summary>What is All Wheels GH?</summary><p>All Wheels GH is a car rental company in Accra, Ghana. We rent SUVs with a driver or for you to drive yourself, and we do airport pickup and trips to other towns.</p></details></div>
     </div>
   </section>
 
@@ -833,6 +878,38 @@ footer{background:var(--ink);color:#94A0BE;padding:4rem 0 7.5rem}
       </div>
       </div>
     </div>
+  </section>
+
+  <!-- QUESTIONS -->
+  <section id="questions">
+    <div class="wrap">
+      <div style="text-align:center">
+        <span class="eyebrow">Good to know</span>
+        <h2 class="h2" style="margin:.7rem 0 .6rem">Renting a car in Accra: your questions</h2>
+      </div>
+      <div class="faq"><details open><summary>How much does it cost to rent a car in Accra?</summary><p>At All Wheels GH, the Hyundai Tucson is GH₵800 a day. The Toyota RAV4 and the Nissan Rogue are GH₵890 a day each. That is for a full day and includes a driver if you want one. An airport transfer within Accra is GH₵400 one way. For Tema and farther, ask us. A half day of 5 hours is GH₵600. Both include a driver and fuel. Trips outside Accra start from GH₵1,100 a day.</p></details><details><summary>Which cars can I rent?</summary><p>A Hyundai Tucson at GH₵800 a day, and a Toyota RAV4 or a Nissan Rogue at GH₵890 a day each. All three have five seats and were registered in Ghana in 2026.</p></details><details><summary>Can I rent a car with a driver?</summary><p>Yes. Every car comes with a driver if you want one, and the daily price stays the same. <a href="/chauffeur-service/">See our chauffeur service</a>.</p></details><details><summary>Can I drive the car myself?</summary><p>Yes, self-drive is available on all three cars. The team tells you what licence and ID to bring before you collect the car. <a href="/self-drive/">Read the self-drive guide</a>.</p></details><details><summary>Do you do airport pickup in Accra?</summary><p>Yes. We pick up and drop off at Accra International Airport, formerly Kotoka. Our pickup point at Lancaster Accra Hotel is about 3 km from the airport. A transfer within Accra is GH₵400 one way, with a driver and fuel included. For Tema and farther, ask us and we confirm the price. Send us your flight number and we plan the pickup around it. <a href="/airport-pickup/">More on airport pickup</a>.</p></details><details><summary>Can I take the car outside Accra?</summary><p>Yes. We do intercity trips to places like Kumasi, Cape Coast, Takoradi and Akosombo. Prices start from GH₵1,100 a day, with a driver included if you want one. <a href="/intercity-trips/">See distances and drive times</a>.</p></details><details><summary>How do I book a car?</summary><p>Use the booking form on this page or message us on WhatsApp with your dates and the car you want. Our team confirms every reservation with you personally.</p></details><details><summary>Where do I pick up the car?</summary><p>At Lancaster Accra Hotel on Liberation Road. You can also ask for the airport or your own address when you book. Bookings are taken daily from 7am to 9pm GMT.</p></details><details><summary>Where can I stay in Accra?</summary><p>Our partner <a href="https://primahem.com/" target="_blank" rel="noopener">Primahem</a> has 12 furnished homes and rooms in Accra and Tema, from US$49 a night.</p></details><details><summary>What is All Wheels GH?</summary><p>All Wheels GH is a car rental company in Accra, Ghana. We rent SUVs with a driver or for you to drive yourself, and we do airport pickup and trips to other towns.</p></details></div>
+    </div>
+  </section>
+
+  <!-- BRAND FILM -->
+  <section class="film" id="film">
+    <video id="filmVid" muted loop playsinline preload="none" poster="/assets/all-wheels-gh-film-poster.v1.webp" src="/assets/all-wheels-gh-film.v1.mp4" aria-label="All Wheels GH brand film — Hyundai Tucson on the road"></video>
+    <div class="film-scrim"></div>
+    <div class="wrap film-copy">
+      <span class="eyebrow rv">The All Wheels standard</span>
+      <h2 class="h2 rv d1" style="margin:.7rem 0 .8rem">Move with purpose.</h2>
+      <p class="lead rv d2" style="margin-bottom:1.6rem">Clean, road-ready vehicles and drivers who treat every trip like it matters — because it does.</p>
+      <div class="rv d3" style="display:flex;gap:.8rem;flex-wrap:wrap">
+        <a href="/#booking" class="btn btn-gold" data-go="booking">Book Your Ride</a>
+        <a href="/fleet/" class="btn btn-ghost" style="border-color:rgba(255,255,255,.35);color:#fff" data-go="fleet">See the Fleet</a>
+      </div>
+    </div>
+    <button class="film-snd" id="filmSnd" aria-label="Toggle sound"></button>
+  </section>
+
+  <!-- PLACE TO STAY (Primahem) -->
+  <section class="stay-sec">
+    <div class="wrap"><a class="stay-card" href="https://primahem.com/properties/" target="_blank" rel="noopener"><img src="/assets/primahem-home-tema.v1.webp" width="960" height="640" alt="Maple Hill, a white two-storey Primahem home in Tema" loading="lazy" decoding="async"><span class="stay-t"><b>Need a place to stay? We’ve got you.</b><span>12 furnished homes in Accra and Tema, with our partner Primahem.</span><span class="stay-deal">Book a home directly for three nights or more, and a car too: 10% off both. Airport pickup is free too, from three nights at the Accra home and seven nights at a Tema home.</span></span><span class="stay-side"><span class="btn btn-ph btn-sm stay-go">See the homes</span><span class="stay-p">Homes from <b>US$49</b> a night</span></span></a></div>
   </section>
 
   <!-- RIDERS PREVIEW -->
@@ -976,8 +1053,8 @@ footer{background:var(--ink);color:#94A0BE;padding:4rem 0 7.5rem}
       <div>
         <h4>QUICK LINKS</h4>
         <a href="/" data-go="home">Home</a>
+        <a href="/#services" data-go="home" data-anchor="#services">Prices</a>
         <a href="/fleet/" data-go="fleet">Fleet</a>
-        <a href="/#services" data-go="home" data-anchor="#services">Services</a>
         <a href="/#booking" data-go="booking">Book Now</a>
         <a href="/#contact" data-go="contact">Contact</a>
         <a href="/work-and-pay/" data-go="riders">Riders</a>
@@ -1053,7 +1130,7 @@ footer{background:var(--ink);color:#94A0BE;padding:4rem 0 7.5rem}
   <div class="cpanel">
     <div class="chat-head" style="justify-content:space-between">
       <div style="display:flex;align-items:center;gap:.8rem">
-        <img class="chat-face" src="/assets/abena-helper.v1.webp" width="144" height="144" alt="">
+        <img class="chat-face" src="/assets/abena-helper.v2.webp" width="288" height="288" alt="">
         <div><b>Abena</b><small>Automated helper · replies instantly</small></div>
       </div>
       <button class="cclose" id="cclose" aria-label="Close assistant"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -1075,12 +1152,13 @@ footer{background:var(--ink);color:#94A0BE;padding:4rem 0 7.5rem}
   </div>
 </div>
 
-<button class="aifab" id="aifab"><img class="chat-face" src="/assets/abena-helper.v1.webp" width="144" height="144" alt=""> Ask Abena</button>
+<button class="aifab" id="aifab"><img class="chat-face" src="/assets/abena-helper.v2.webp" width="288" height="288" alt=""><span>Ask Abena</span></button>
 
 <nav class="mbar" aria-label="Quick actions">
   <div class="mbar-in">
     <a href="https://wa.me/233596190530" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="#1EBE5D"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.2 1.2-1.7 1.2-.4.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5s.7 1.8.8 1.9c.1.1.1.3 0 .5-.1.2-.2.3-.3.5l-.5.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1.2-.2.7-.9.9-1.2.2-.3.4-.2.6-.1l1.8.8c.2.1.4.2.5.3 0 .1 0 .5-.2 1Z"/></svg>WhatsApp</a>
     <a href="tel:+233596190530"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1.9Z"/></svg>Call</a>
+    <button type="button" class="m-abena" id="mAbena" aria-label="Ask Abena, the All Wheels automated helper"><img src="/assets/abena-helper.v2.webp" width="288" height="288" alt="">Ask Abena</button>
     <a href="/fleet/" data-go="fleet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11m-14 0h14a2 2 0 0 1 2 2v4h-2.5m-13.5 0H3v-4a2 2 0 0 1 2-2Zm2.5 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm9 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/></svg>Fleet</a>
     <a href="/#booking" class="hl" data-go="booking"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Book Now</a>
   </div>
@@ -1281,7 +1359,37 @@ function makeStage(el,carKey){
     get car(){return car}
   };
 }
-const heroStage=makeStage(document.getElementById('heroStage'),'rav4');
+/* ================= BANNER: the three cars take turns on their own ================= */
+const SHOW=[{k:'rav4',src:IMG.r4_q},{k:'tucson',src:IMG.t_q},{k:'rogue',src:IMG.rg_r3}],SHOW_MS=3000 /* 3 seconds a car, fade included */;
+const show=document.getElementById('heroShow'),shSlides=[...show.querySelectorAll('.sh-slide')],shDots=[...show.querySelectorAll('.sh-dot')],shPause=document.getElementById('shPause');
+shSlides.forEach((s,i)=>{s.querySelector('.sh-price').innerHTML=priceTag(SHOW[i].k)});
+let shAt=0,shLeft=SHOW_MS,shStop=reduced,shSeen=true;
+/* the first car is in the page; the others load after it */
+function shLoad(){shSlides.forEach((s,i)=>{const im=s.querySelector('img');if(!im.getAttribute('src'))im.src=SHOW[i].src})}
+function shGo(n){
+  if(n===shAt)return;
+  const a=shSlides[shAt],b=shSlides[n];shAt=n;shLeft=SHOW_MS;
+  shSlides.forEach(s=>s.classList.remove('was'));
+  a.classList.remove('on');a.classList.add('was');a.setAttribute('aria-hidden','true');
+  b.classList.add('on');b.removeAttribute('aria-hidden');
+  shDots.forEach((d,i)=>{d.classList.toggle('on',i===n);d.setAttribute('aria-current',i===n)});
+  setTimeout(()=>{if(!a.classList.contains('on'))a.classList.remove('was')},800);
+}
+function shSet(stop){shStop=stop;show.classList.toggle('paused',stop);shPause.setAttribute('aria-label',stop?'Play the moving pictures':'Pause the moving pictures');shPause.setAttribute('aria-pressed',stop)}
+shSet(shStop);
+shPause.addEventListener('click',()=>shSet(!shStop));
+shDots.forEach((d,i)=>d.addEventListener('click',()=>{shLoad();shGo(i);shSet(true)}));
+new IntersectionObserver(es=>{shSeen=es[0].isIntersecting},{threshold:.2}).observe(show);
+/* moves on only while people can see it, and only to a picture that has arrived */
+let shTick=performance.now();
+setInterval(()=>{
+  const now=performance.now(),gone=Math.min(now-shTick,500);shTick=now;
+  if(shStop||!shSeen||document.hidden)return;
+  shLeft-=gone;if(shLeft>40)return;
+  const n=(shAt+1)%SHOW.length,im=shSlides[n].querySelector('img');
+  if(im.getAttribute('src')&&im.complete&&im.naturalWidth)shGo(n);else shLoad();
+},100);
+if(document.readyState==='complete')shLoad();else addEventListener('load',shLoad);
 const srStage=makeStage(document.getElementById('srStage'),'rav4');
 const srPrice=document.getElementById('srPrice');srPrice.innerHTML=priceTag('rav4');
 
@@ -1490,6 +1598,9 @@ const covr=document.getElementById('covr');
 function openChat(){covr.classList.add('open');document.body.style.overflow='hidden';if(!log.hasChildNodes())chatStart()}
 function closeChat(){covr.classList.remove('open');document.body.style.overflow=''}
 document.getElementById('aifab').addEventListener('click',openChat);
+document.getElementById('mAbena').addEventListener('click',openChat);
+/* past the first screen the button shrinks to Abena's picture, so it stays off the text */
+addEventListener('scroll',()=>document.getElementById('aifab').classList.toggle('mini',scrollY>innerHeight*.5),{passive:true});
 document.getElementById('cclose').addEventListener('click',closeChat);
 covr.addEventListener('click',e=>{
   if(e.target===covr)return closeChat();
@@ -1498,9 +1609,6 @@ covr.addEventListener('click',e=>{
   bk.pickupRaw=A.pickupRaw;bk.pickup=A.pickup;bk.retRaw=A.retRaw;bk.ret=A.ret;
   bkSent=false;bkStep=3;closeChat();startBk(b.dataset.chatbook);
 });
-const aiPrev=document.getElementById('aiPreview');
-aiPrev.addEventListener('click',openChat);
-aiPrev.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openChat()}});
 
 /* call fallback — sandboxed embeds block tel:, so surface the number */
 const cmini=document.getElementById('cmini');
@@ -1657,16 +1765,17 @@ function renderBk(){
   bkBody.querySelectorAll('[data-stay]').forEach(b=>b.addEventListener('click',()=>{saveFields();bk.stay=b.dataset.stay;renderBk()}));
   bkBody.querySelectorAll('[data-veh]').forEach(b=>b.addEventListener('click',()=>{bk.vehicle=b.dataset.veh;renderBk()}));
   const back=document.getElementById('bkBack'),next=document.getElementById('bkNext'),rs=document.getElementById('bkRestart');
-  if(back)back.addEventListener('click',()=>{if(bkBusy)return;saveFields();bkStep=Math.max(0,bkStep-1);renderBk()});
+  if(back)back.addEventListener('click',()=>{if(bkBusy)return;saveFields();bkStep=Math.max(0,bkStep-1);renderBk();bkTop()});
   if(next)next.addEventListener('click',()=>{saveFields();
     if(bkStep===3&&(bk.name.trim().length<2||bk.phone.replace(/\D/g,'').length<7)){document.getElementById('bkErr').textContent='Please add your name and a phone or WhatsApp number, so our team can reply.';return}
-    bkStep++;renderBk();bkBody.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'})});
+    bkStep++;renderBk();bkTop()});
   if(rs)rs.addEventListener('click',()=>{if(bkBusy)return;bkSent=false;bkStep=0;renderBk()});
   const sb=document.getElementById('bkSend'),wa=document.getElementById('bkWA');
   if(sb)sb.addEventListener('click',submitBk);
   if(wa)wa.addEventListener('click',submitBk);
   if(bkSent&&back)back.style.visibility='hidden';
 }
+function bkTop(){const y=document.querySelector('.bk-shell').getBoundingClientRect().top+scrollY-88;window.scrollTo({top:Math.max(0,y),behavior:reduced?'auto':'smooth'})}
 function saveFields(){
   const fmt=v=>v?new Date(v).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
   const gv=id=>{const e=document.getElementById(id);return e?e.value:null};
@@ -1699,7 +1808,6 @@ if(location.hash)openFromLink();
 addEventListener('hashchange',openFromLink);
 const warmed={};
 function warm(k){if(!CARS[k]||warmed[k])return;warmed[k]=1;CARS[k].angles.forEach(x=>{new Image().src=x.src})}
-addEventListener('load',()=>(window.requestIdleCallback||(f=>setTimeout(f,1200)))(()=>warm('rav4')));
 document.addEventListener('pointerover',e=>{const t=e.target.closest('[data-cv],[data-car],[data-detail]');if(t)warm(t.dataset.cv||t.dataset.car||t.dataset.detail)},{passive:true});
 </script>
 </body>
